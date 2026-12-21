@@ -1,4 +1,4 @@
-.site-shell { overflow: hidden; }
+.site-shell { overflow-x: clip; }
 .topbar { height: 76px; padding: 0 max(6vw, calc((100vw - 1160px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 28px; border-bottom: 1px solid rgba(24,35,43,.08); background: rgba(251,252,250,.92); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); }
 .wordmark { font: 800 23px 'Manrope', sans-serif; letter-spacing: -1.5px; text-decoration: none; color: var(--ink); }
 .wordmark span, .accent { color: var(--accent); }
@@ -41,7 +41,8 @@
 .section-tint { width: 100%; padding-left: max(24px, calc((100% - 1080px) / 2)); padding-right: max(24px, calc((100% - 1080px) / 2)); background: var(--tint); }
 .section-heading { margin-bottom: 47px; }
 .section-heading .eyebrow { margin-bottom: 10px; }
-.section-heading h2, .contact-inner h2 { margin: 0; font: 750 clamp(34px, 5vw, 48px)/1.15 'Manrope', sans-serif; letter-spacing: -2px; }
+.section-heading h2, .contact-inner h2 { margin: 0; font: 750 clamp(38px, 5.5vw, 56px)/1.15 'Manrope', sans-serif; letter-spacing: -2.2px; }
+.content-section, .contact-section { scroll-margin-top: 92px; }
 .section-description { max-width: 570px; margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 12%; }
 .about-lede { margin: 0; color: #34434a; font: 600 23px/1.55 'Manrope', sans-serif; letter-spacing: -.5px; }
@@ -61,7 +62,7 @@
 .research-card { display: grid; grid-template-columns: 68px 1fr; gap: 28px; padding: 34px 0 37px; border-bottom: 1px solid var(--line); }
 .research-index { padding-top: 2px; color: #a5b3ac; font: 600 14px 'Manrope', sans-serif; }
 .research-content .eyebrow { margin-bottom: 9px; }
-.research-content h3 { max-width: 760px; margin: 0; font: 700 23px/1.4 'Manrope', sans-serif; letter-spacing: -.6px; }
+.research-content h3 { max-width: 760px; margin: 0; font: 700 26px/1.35 'Manrope', sans-serif; letter-spacing: -.7px; }
 .research-org { margin: 8px 0 15px; color: var(--accent); font-size: 11px; font-weight: 600; }
 .research-description { max-width: 760px; margin: 0; color: #5b686e; font-size: 13px; line-height: 1.85; }
 .research-highlights { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 18px; }
@@ -95,9 +96,9 @@
 
 @media (max-width: 760px) {
   .topbar { height: 65px; padding: 0 22px; }
-  .nav-links { gap: 15px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links { flex: 1; min-width: 0; justify-content: flex-start; gap: 16px; overflow-x: auto; scrollbar-width: none; }
   .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { font-size: 11px; white-space: nowrap; }
+  .nav-links a { padding: 12px 0; font-size: 12px; white-space: nowrap; }
   .nav-contact { display: none; }
   .hero { min-height: auto; padding-top: 92px; padding-bottom: 100px; grid-template-columns: 1fr; gap: 42px; }
   .hero h1 { letter-spacing: -4px; }
@@ -110,16 +111,18 @@
   .experience-card { grid-template-columns: 1fr; gap: 12px; }
   .experience-meta { flex-direction: row; justify-content: space-between; }
   .research-card { grid-template-columns: 32px 1fr; gap: 12px; }
-  .research-content h3 { font-size: 20px; }
+  .research-content h3 { font-size: 23px; }
   .project-grid { grid-template-columns: 1fr; }
   .education-list article { flex-direction: column; gap: 10px; }
 }
 
 @media (max-width: 440px) {
   .section-wrap { width: calc(100% - 36px); }
-  .topbar { padding: 0 18px; gap: 15px; }
-  .nav-links { gap: 12px; }
-  .nav-links a { font-size: 10px; }
+  .topbar { height: auto; min-height: 88px; padding: 8px 18px 10px; gap: 5px 14px; flex-wrap: wrap; }
+  .wordmark { line-height: 1.2; }
+  .nav-links { order: 2; flex: 0 0 100%; justify-content: space-between; gap: 8px; overflow: visible; }
+  .nav-links a { padding: 8px 0; font-size: 11px; }
+  .content-section, .contact-section { scroll-margin-top: 104px; }
   .hero { padding-top: 76px; }
   .hero h1 { font-size: 58px; }
   .hero-lede { font-size: 18px; }

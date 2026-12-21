@@ -153,7 +153,7 @@ function App() {
         </section>
 
         <section className="content-section section-wrap" id="about">
-          <SectionHeading kicker="A little about me"  />
+          <SectionHeading kicker="A little about me" title="Research-minded. Systems-oriented." />
           <div className="about-grid">
             <p className="about-lede">I'm a machine learning graduate student at Carnegie Mellon University with a background in computer engineering from Purdue.</p>
             <div className="about-body">
